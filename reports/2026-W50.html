@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第50週 每週市場回顧 Weekly Market Wrap | 2026.12.07—12.11</title>
+<style>
+  :root {
+    --title: #1B3A5C; --accent: #2E75B6; --head-bg: #D5E8F0;
+    --green: #1E8449; --red: #C0392B; --border: #d9dee3; --gray: #666;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Microsoft YaHei", Arial, sans-serif;
+    background: #eceff1; color: #1a1a1a; font-size: 12px; line-height: 1.45;
+  }
+  .page {
+    width: 210mm; min-height: 296mm; margin: 8px auto; padding: 11mm 12mm 16mm;
+    background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.18); position: relative;
+  }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @page { size: A4; margin: 0; }
+
+  /* ───── 報告頭 ───── */
+  .report-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 3px solid var(--title); padding-bottom: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .week-tag { background: var(--title); color: #fff; font-weight: 700; font-size: 14px; padding: 3px 10px; border-radius: 3px; white-space: nowrap; }
+  .report-head h1 { font-size: 22px; color: var(--title); font-weight: 800; }
+  .report-head h1 .en { font-weight: 600; color: var(--accent); font-size: 17px; }
+  .report-head .range { margin-left: auto; font-size: 14px; color: var(--gray); font-weight: 600; white-space: nowrap; }
+
+  h2.sec { font-size: 15px; color: var(--title); font-weight: 800; margin: 14px 0 8px; padding-left: 8px; border-left: 4px solid var(--accent); }
+  h3.sub { font-size: 12.5px; color: var(--accent); font-weight: 700; margin: 10px 0 6px; }
+
+  /* ───── 市場總覽表 ───── */
+  .tables-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .mkt h4 { font-size: 12px; color: var(--title); margin: 4px 0 3px; font-weight: 800; }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  .mkt table th, .mkt table td { border: 1px solid var(--border); padding: 2.5px 6px; font-size: 11px; text-align: right; }
+  .mkt table th { background: var(--head-bg); color: var(--title); font-weight: 700; }
+  .mkt table th:first-child, .mkt table td:first-child { text-align: left; }
+  td.up { color: var(--green); font-weight: 700; }
+  td.dn { color: var(--red); font-weight: 700; }
+  td.na { color: #999; }
+  .hol-tag { font-size: 9px; color: #7f8c8d; font-weight: 400; margin-left: 3px; }
+
+  /* ───── 熱力圖 ───── */
+  .hm-band { font-size: 12px; font-weight: 800; color: #fff; background: var(--accent); display: inline-block; padding: 2px 10px; border-radius: 2px; margin: 10px 0 6px; }
+  .tile-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tile { flex: 1 1 60px; min-width: 58px; border-radius: 3px; padding: 5px 4px 4px; text-align: center; }
+  .tile .t-name { font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+  .tile .t-tick { font-size: 9px; opacity: .85; }
+  .tile .t-pct { font-size: 11.5px; font-weight: 800; margin-top: 1px; }
+  .tile.na-tile { background: #eee; color: #888; }
+
+  .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 4px; }
+  .theme { border: 1px solid var(--border); border-radius: 4px; padding: 5px 7px 6px; }
+  .theme-head { font-size: 11px; font-weight: 800; color: var(--title); margin-bottom: 4px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .bench { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 2px; }
+  .bench.na-bench { background: #eee; color: #888; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 3px; }
+  .chip { font-size: 10px; font-weight: 700; padding: 2.5px 6px; border-radius: 2px; white-space: nowrap; }
+  .chip.na-chip { background: #eee; color: #888; }
+
+  /* 極端異動高亮（單週漲跌 >= ±15%） */
+  .extreme-up { box-shadow: inset 0 0 0 1.5px #0b532d; }
+  .extreme-dn { box-shadow: inset 0 0 0 1.5px #7b1f16; }
+
+  .legend { font-size: 9.5px; color: var(--gray); margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 4px; line-height: 1.5; }
+
+  /* ───── 第二頁 宏觀 ───── */
+  .macro-block { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 4px; padding: 8px 12px; margin-bottom: 10px; }
+  .macro-block h3 { font-size: 13px; color: var(--title); margin-bottom: 5px; }
+  .macro-block li { list-style: none; font-size: 11.5px; margin: 4px 0; padding-left: 14px; position: relative; }
+  .macro-block li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  /* ───── 第三頁 表格 ───── */
+  .flow table th, .flow table td { border: 1px solid var(--border); padding: 3px 7px; font-size: 11px; }
+  .flow table th { background: var(--head-bg); color: var(--title); font-weight: 700; }
+  .flow .summary { font-size: 11px; background: #f4f8fb; border: 1px solid var(--border); border-radius: 3px; padding: 5px 9px; margin: 5px 0 10px; }
+  .flow .summary b { color: var(--title); }
+  td.c { text-align: center; }
+  td.r { text-align: right; }
+  tr.total td { background: #f4f8fb; font-weight: 800; }
+
+  .cal table th, .cal table td { border: 1px solid var(--border); padding: 4px 7px; font-size: 10.5px; vertical-align: top; }
+  .cal table th { background: var(--head-bg); color: var(--title); }
+  .cal td.day { font-weight: 800; color: var(--title); white-space: nowrap; }
+
+  .risks { margin-top: 8px; }
+  .risks li { list-style: none; font-size: 11.5px; margin: 4px 0; }
+  .risks b { color: var(--red); }
+
+  .src { font-size: 9px; color: var(--gray); margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 5px; line-height: 1.5; }
+
+  .pagefoot { position: absolute; bottom: 6mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; font-size: 9px; color: var(--gray); border-top: 1px solid var(--border); padding-top: 3px; }
+
+  /* ───── 移動端響應式適配（不影響 A4 列印） ───── */
+  @media screen and (max-width: 820px) {
+    body { background: #fff; font-size: 13px; }
+    .page { width: 100%; min-height: auto; margin: 0; padding: 14px 12px 24px; box-shadow: none; border-bottom: 6px solid #eceff1; }
+    .report-head { gap: 8px; }
+    .report-head h1 { font-size: 18px; }
+    .report-head h1 .en { display: block; font-size: 13px; }
+    .report-head .range { margin-left: 0; font-size: 12.5px; }
+    .tables-grid, .theme-grid { grid-template-columns: 1fr; }
+    .tile { flex: 1 1 88px; min-width: 78px; }
+    .pagefoot { position: static; margin-top: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ 第 1 頁 ═══════════════ -->
+<div class="page">
+  <div class="report-head">
+    <span class="week-tag">第50週</span>
+    <h1>每週市場回顧 <span class="en">Weekly Market Wrap</span></h1>
+    <span class="range">2026.12.07—12.11</span>
+  </div>
+
+  <h2 class="sec">一、主要市場總覽</h2>
+  <div class="tables-grid">
+    
+    <div class="mkt">
+      <h4>美股</h4>
+      <div class="table-wrap">
+        <table>
+          <tr><th>指數/品種</th><th>上週收盤</th><th>本週收盤</th><th>週漲跌幅</th></tr>
+          
+          <tr>
+            <td>S&amp;P 500</td>
+            
+            <td>7,297.07</td>
+            <td>7,066.17</td>
+            <td class="dn">-3.16%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>NASDAQ</td>
+            
+            <td>24,186.78</td>
+            <td>23,587.96</td>
+            <td class="dn">-2.48%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>Dow Jones</td>
+            
+            <td>50,760.79</td>
+            <td>48,993.88</td>
+            <td class="dn">-3.48%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>Russell 2000</td>
+            
+            <td>2,772.91</td>
+            <td>2,646.16</td>
+            <td class="dn">-4.57%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>費城半導體（SOXX）</td>
+            
+            <td>137.60</td>
+            <td>133.75</td>
+            <td class="dn">-2.80%</td>
+            
+          </tr>
+          
+        </table>
+      </div>
+    </div>
+    
+    <div class="mkt">
+      <h4>商品 ¹</h4>
+      <div class="table-wrap">
+        <table>
+          <tr><th>指數/品種</th><th>上週收盤</th><th>本週收盤</th><th>週漲跌幅</th></tr>
+          
+          <tr>
+            <td>黃金</td>
+            
+            <td>3,783.30</td>
+            <td>3,743.70</td>
+            <td class="dn">-1.05%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>白銀</td>
+            
+            <td>45.68</td>
+            <td>43.29</td>
+            <td class="dn">-5.23%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>WTI原油</td>
+            
+            <td>83.15</td>
+            <td>77.20</td>
+            <td class="dn">-7.16%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>布蘭特</td>
+            
+            <td>91.63</td>
+            <td>84.77</td>
+            <td class="dn">-7.49%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>銅</td>
+            
+            <td>5.5780</td>
+            <td>5.3890</td>
+            <td class="dn">-3.39%</td>
+            
+          </tr>
+          
+        </table>
+      </div>
+    </div>
+    
+    <div class="mkt">
+      <h4>A股</h4>
+      <div class="table-wrap">
+        <table>
+          <tr><th>指數/品種</th><th>上週收盤</th><th>本週收盤</th><th>週漲跌幅</th></tr>
+          
+          <tr>
+            <td>上證指數</td>
+            
+            <td>3,618.69</td>
+            <td>3,629.10</td>
+            <td class="up">+0.29%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>深證成指</td>
+            
+            <td>10,701.06</td>
+            <td>10,684.36</td>
+            <td class="dn">-0.16%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>滬深300</td>
+            
+            <td>4,005.79</td>
+            <td>3,989.75</td>
+            <td class="dn">-0.40%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>創業板指</td>
+            
+            <td>2,354.09</td>
+            <td>2,316.96</td>
+            <td class="dn">-1.58%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>中證新能源</td>
+            
+            <td>1,766.53</td>
+            <td>1,764.71</td>
+            <td class="dn">-0.10%</td>
+            
+          </tr>
+          
+        </table>
+      </div>
+    </div>
+    
+    <div class="mkt">
+      <h4>外匯</h4>
+      <div class="table-wrap">
+        <table>
+          <tr><th>指數/品種</th><th>上週收盤</th><th>本週收盤</th><th>週漲跌幅</th></tr>
+          
+          <tr>
+            <td>DXY</td>
+            
+            <td>104.90</td>
+            <td>105.51</td>
+            <td class="up">+0.58%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>USD/CNY（人行中間價）</td>
+            
+            <td>6.7050</td>
+            <td>6.7088</td>
+            <td class="up">+0.06%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>USD/JPY</td>
+            
+            <td>160.93</td>
+            <td>161.56</td>
+            <td class="up">+0.39%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>EUR/USD</td>
+            
+            <td>1.0813</td>
+            <td>1.0762</td>
+            <td class="dn">-0.47%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>GBP/USD</td>
+            
+            <td>1.2966</td>
+            <td>1.2908</td>
+            <td class="dn">-0.45%</td>
+            
+          </tr>
+          
+        </table>
+      </div>
+    </div>
+    
+    <div class="mkt">
+      <h4>港股</h4>
+      <div class="table-wrap">
+        <table>
+          <tr><th>指數/品種</th><th>上週收盤</th><th>本週收盤</th><th>週漲跌幅</th></tr>
+          
+          <tr>
+            <td>恒生指數</td>
+            
+            <td>22,272.52</td>
+            <td>22,227.41</td>
+            <td class="dn">-0.20%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>恒生科技</td>
+            
+            <td>3,469.14</td>
+            <td>3,560.25</td>
+            <td class="up">+2.63%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>恒生國企</td>
+            
+            <td>7,459.12</td>
+            <td>7,533.42</td>
+            <td class="up">+1.00%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>恒生地產</td>
+            
+            <td>18,997.45</td>
+            <td>18,624.82</td>
+            <td class="dn">-1.96%</td>
+            
+          </tr>
+          
+        </table>
+      </div>
+    </div>
+    
+    <div class="mkt">
+      <h4>加密貨幣</h4>
+      <div class="table-wrap">
+        <table>
+          <tr><th>指數/品種</th><th>上週收盤</th><th>本週收盤</th><th>週漲跌幅</th></tr>
+          
+          <tr>
+            <td>Bitcoin</td>
+            
+            <td>45,358.29</td>
+            <td>46,930.45</td>
+            <td class="up">+3.47%</td>
+            
+          </tr>
+          
+          <tr>
+            <td>Ethereum</td>
+            
+            <td>1,412.35</td>
+            <td>1,448.63</td>
+            <td class="up">+2.57%</td>
+            
+          </tr>
+          
+        </table>
+      </div>
+    </div>
+    
+  </div>
+
+  <h2 class="sec">板塊漲跌熱力圖</h2>
+
+  <div class="hm-band">S&amp;P 500 GICS Sector Overview</div>
+  <div class="tile-row">
+    
+    
+    <div class="tile" data-pct="2.73">
+      <div class="t-name">通訊服務</div>
+      <div class="t-tick">XLC</div>
+      <div class="t-pct">+2.73%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-1.78">
+      <div class="t-name">房地產</div>
+      <div class="t-tick">XLRE</div>
+      <div class="t-pct">-1.78%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-2.95">
+      <div class="t-name">科技</div>
+      <div class="t-tick">XLK</div>
+      <div class="t-pct">-2.95%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-3.19">
+      <div class="t-name">醫療保健</div>
+      <div class="t-tick">XLV</div>
+      <div class="t-pct">-3.19%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-3.61">
+      <div class="t-name">必需消費</div>
+      <div class="t-tick">XLP</div>
+      <div class="t-pct">-3.61%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-3.79">
+      <div class="t-name">金融</div>
+      <div class="t-tick">XLF</div>
+      <div class="t-pct">-3.79%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-3.90">
+      <div class="t-name">非必需消費</div>
+      <div class="t-tick">XLY</div>
+      <div class="t-pct">-3.90%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-4.17">
+      <div class="t-name">工業</div>
+      <div class="t-tick">XLI</div>
+      <div class="t-pct">-4.17%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-5.19">
+      <div class="t-name">原材料</div>
+      <div class="t-tick">XLB</div>
+      <div class="t-pct">-5.19%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-5.85">
+      <div class="t-name">公用事業</div>
+      <div class="t-tick">XLU</div>
+      <div class="t-pct">-5.85%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-6.50">
+      <div class="t-name">能源</div>
+      <div class="t-tick">XLE</div>
+      <div class="t-pct">-6.50%</div>
+    </div>
+    
+    
+  </div>
+
+  <div class="hm-band">US Watchlist Theme Groups</div>
+  <div class="theme-grid">
+    
+    <div class="theme">
+      <div class="theme-head">能源/核能 清潔能源/稀土/鈾
+        
+          
+          <span class="bench" data-pct="-6.50">XLE -6.50%</span>
+          
+        
+          
+          <span class="bench" data-pct="-5.08">ICLN -5.08%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="-12.8">GEV -12.8%</span>
+          
+        
+          
+          <span class="chip" data-pct="-23.0">SMR -23.0%</span>
+          
+        
+          
+          <span class="chip" data-pct="-8.2">OKLO -8.2%</span>
+          
+        
+          
+          <span class="chip" data-pct="-2.8">VST -2.8%</span>
+          
+        
+          
+          <span class="chip" data-pct="-8.9">CEG -8.9%</span>
+          
+        
+          
+          <span class="chip" data-pct="-18.4">BE -18.4%</span>
+          
+        
+          
+          <span class="chip" data-pct="-10.2">BLDP -10.2%</span>
+          
+        
+          
+          <span class="chip" data-pct="-11.2">MP -11.2%</span>
+          
+        
+          
+          <span class="chip" data-pct="-15.1">USAR -15.1%</span>
+          
+        
+          
+          <span class="chip" data-pct="-3.8">CCJ -3.8%</span>
+          
+        
+          
+          <span class="chip" data-pct="-15.0">LEU -15.0%</span>
+          
+        
+      </div>
+    </div>
+    
+    <div class="theme">
+      <div class="theme-head">半導體/AI芯片 科技巨頭
+        
+          
+          <span class="bench" data-pct="-2.80">SOXX -2.80%</span>
+          
+        
+          
+          <span class="bench" data-pct="-2.95">XLK -2.95%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="-16.5">SNDK -16.5%</span>
+          
+        
+          
+          <span class="chip" data-pct="4.1">MU +4.1%</span>
+          
+        
+          
+          <span class="chip" data-pct="-2.0">MRVL -2.0%</span>
+          
+        
+          
+          <span class="chip" data-pct="-7.1">ALAB -7.1%</span>
+          
+        
+          
+          <span class="chip" data-pct="-8.1">NVDA -8.1%</span>
+          
+        
+          
+          <span class="chip" data-pct="-7.7">TSM -7.7%</span>
+          
+        
+          
+          <span class="chip" data-pct="-2.2">MSFT -2.2%</span>
+          
+        
+          
+          <span class="chip" data-pct="-0.8">AMZN -0.8%</span>
+          
+        
+          
+          <span class="chip" data-pct="9.8">META +9.8%</span>
+          
+        
+          
+          <span class="chip" data-pct="-6.0">GOOG -6.0%</span>
+          
+        
+          
+          <span class="chip" data-pct="-2.1">AAPL -2.1%</span>
+          
+        
+          
+          <span class="chip" data-pct="-15.0">TSLA -15.0%</span>
+          
+        
+      </div>
+    </div>
+    
+    <div class="theme">
+      <div class="theme-head">光通信/基建
+        
+          
+          <span class="bench" data-pct="-4.17">XLI -4.17%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="4.7">COHR +4.7%</span>
+          
+        
+          
+          <span class="chip" data-pct="-0.5">LITE -0.5%</span>
+          
+        
+          
+          <span class="chip" data-pct="-10.1">VRT -10.1%</span>
+          
+        
+          
+          <span class="chip" data-pct="-9.6">CAT -9.6%</span>
+          
+        
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="hm-band">A股 GICS Sector Overview</div>
+  <div class="tile-row">
+    
+    
+    <div class="tile" data-pct="4.61">
+      <div class="t-name">日常消費</div>
+      <div class="t-pct">+4.61%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="3.18">
+      <div class="t-name">房地產</div>
+      <div class="t-pct">+3.18%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="2.50">
+      <div class="t-name">原材料</div>
+      <div class="t-pct">+2.50%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="2.45">
+      <div class="t-name">可選消費</div>
+      <div class="t-pct">+2.45%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="2.14">
+      <div class="t-name">能源</div>
+      <div class="t-pct">+2.14%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="1.93">
+      <div class="t-name">醫療保健</div>
+      <div class="t-pct">+1.93%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="0.68">
+      <div class="t-name">工業</div>
+      <div class="t-pct">+0.68%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="0.07">
+      <div class="t-name">公用事業</div>
+      <div class="t-pct">+0.07%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-0.34">
+      <div class="t-name">金融</div>
+      <div class="t-pct">-0.34%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-2.37">
+      <div class="t-name">通訊服務</div>
+      <div class="t-pct">-2.37%</div>
+    </div>
+    
+    
+    
+    <div class="tile" data-pct="-2.65">
+      <div class="t-name">信息技術</div>
+      <div class="t-pct">-2.65%</div>
+    </div>
+    
+    
+  </div>
+
+  <div class="hm-band">A股港股觀察清單主題分組</div>
+  <div class="theme-grid">
+    
+    <div class="theme">
+      <div class="theme-head">新能源電池產業鏈
+        
+          
+          <span class="bench" data-pct="1.10">鋰電池ETF +1.10%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="0.6">寧德時代 +0.6%</span>
+          
+        
+          
+          <span class="chip" data-pct="0.2">廈鎢新能 +0.2%</span>
+          
+        
+          
+          <span class="chip" data-pct="6.3">龍蟠科技 +6.3%</span>
+          
+        
+          
+          <span class="chip" data-pct="0.5">恩捷股份 +0.5%</span>
+          
+        
+          
+          <span class="chip" data-pct="0.4">星源材質 +0.4%</span>
+          
+        
+          
+          <span class="chip" data-pct="3.8">尚太科技 +3.8%</span>
+          
+        
+          
+          <span class="chip" data-pct="0.7">中一科技 +0.7%</span>
+          
+        
+      </div>
+    </div>
+    
+    <div class="theme">
+      <div class="theme-head">光伏/儲能
+        
+          
+          <span class="bench" data-pct="-0.31">光伏ETF -0.31%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="-4.7">陽光電源 -4.7%</span>
+          
+        
+      </div>
+    </div>
+    
+    <div class="theme">
+      <div class="theme-head">AI算力/光通信
+        
+          
+          <span class="bench" data-pct="-4.74">通信ETF -4.74%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="-8.4">新易盛 -8.4%</span>
+          
+        
+          
+          <span class="chip" data-pct="-5.3">中際旭創 -5.3%</span>
+          
+        
+          
+          <span class="chip" data-pct="-3.9">天孚通信 -3.9%</span>
+          
+        
+      </div>
+    </div>
+    
+    <div class="theme">
+      <div class="theme-head">半導體/電子
+        
+          
+          <span class="bench" data-pct="-1.71">半導體ETF -1.71%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="-14.3">鼎泰高科 -14.3%</span>
+          
+        
+          
+          <span class="chip" data-pct="-3.9">芯原股份 -3.9%</span>
+          
+        
+          
+          <span class="chip" data-pct="-5.8">兆易創新 -5.8%</span>
+          
+        
+      </div>
+    </div>
+    
+    <div class="theme">
+      <div class="theme-head">數據中心/散熱
+        
+          
+          <span class="bench" data-pct="-2.16">雲計算ETF -2.16%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="-5.1">英維克 -5.1%</span>
+          
+        
+      </div>
+    </div>
+    
+    <div class="theme">
+      <div class="theme-head">互聯網/平台
+        
+          
+          <span class="bench" data-pct="2.63">恒生科技 +2.63%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="3.8">騰訊控股 +3.8%</span>
+          
+        
+          
+          <span class="chip" data-pct="0.8">阿里巴巴 +0.8%</span>
+          
+        
+          
+          <span class="chip" data-pct="7.5">京東集團 +7.5%</span>
+          
+        
+          
+          <span class="chip" data-pct="0.3">小米集團 +0.3%</span>
+          
+        
+      </div>
+    </div>
+    
+    <div class="theme">
+      <div class="theme-head">半導體/光學
+        
+          
+          <span class="bench" data-pct="2.55">港股科技ETF +2.55%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="-1.6">中芯國際 -1.6%</span>
+          
+        
+          
+          <span class="chip" data-pct="-4.1">舜宇光學 -4.1%</span>
+          
+        
+          
+          <span class="chip" data-pct="-4.2">丘鈦科技 -4.2%</span>
+          
+        
+      </div>
+    </div>
+    
+    <div class="theme">
+      <div class="theme-head">金融/交易所
+        
+          
+          <span class="bench" data-pct="1.09">香港證券ETF +1.09%</span>
+          
+        
+      </div>
+      <div class="chip-row">
+        
+          
+          <span class="chip" data-pct="-1.4">香港交易所 -1.4%</span>
+          
+        
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="legend">
+    綠色=上漲　紅色=下跌（±8% 飽和，深色邊框標記單週 ≥ ±15% 極端異動）｜美股板塊：Select Sector SPDR ETFs｜A股板塊：中證全指一級行業指數（騰訊行情）｜主題分組引用市場基準指數/ETF｜費城半導體指數 ^SOX 同期 -2.08%
+    <br>¹ 商品採 Yahoo Finance 近月期貨結算價（COMEX/NYMEX/ICE），換月週可能含合約切換影響　⚠ 商品/布蘭特 (BZ=F) 單週 -7.49%（單日最大 6.0%），請留意期貨換月影響　USD/CNY 已核驗覆蓋為中國人民銀行授權公布之中間價（12/04 報 6.7050 → 12/11 報 6.7088，週變動 +0.06%）。　QC 異常核查：SMR（-23.03%）系因羅馬尼亞國營核電公司終止 462MW Doicești 項目合作並伴隨集體訴訟期限提醒，非拆股或代碼異常；布蘭特原油（BZ=F，-7.49%、週五 -6.00%）反映中東局勢降溫與 IEA 2027 供應過剩預期，期貨結算價 $91.63→$84.77 核對無誤。
+  </div>
+  <div class="pagefoot"><span>Weekly Market Wrap | Steven學長</span><span>- 1 -</span><span>2026-12-13（腳本核驗版）</span></div>
+</div>
+
+<!-- ═══════════════ 第 2 頁 ═══════════════ -->
+<div class="page">
+  <h2 class="sec">二、上週市場總覽</h2>
+  
+  <div class="macro-block">
+    <h3>中國宏觀 &amp; 政策</h3>
+    <ul>
+      
+      <li>中央經濟工作會議於 12 月 9 日至 10 日在北京舉行，定調 2027 年實施「積極有為」宏觀政策：財政政策首度強調「更加積極有效」（保持適當赤字與支出強度、資金向民生及「投資於人」傾斜），貨幣政策延續「適度寬鬆」（綜合運用降準降息保持流動性充裕），將擴大內需、推進「十五五」109 項重大工程與「六張網」建設列為首要任務，並首度在中央層級會議提出「加強對人工智能就業影響的監測評估與有效應對」。</li>
+      
+      <li>11 月物價數據溫和分化（國家統計局 12 月 9 日發布）：CPI 同比上漲 0.6%（較上月回落 0.1 個百分點，環比 -0.2%），核心 CPI 同比持穩於 0.8%；PPI 同比上漲 5.3%（較上月回落 0.4 個百分點，環比由漲轉降至 -0.3%，受國際能源及有色商品回調影響），物價剪刀差收斂仍需內需政策進一步發力。</li>
+      
+      <li>11 月外貿與人行操作：海關總署 12 月 8 日公布前 11 個月貨物貿易進出口總值 49.8 萬億元人民幣（同比 +20.8%），11 月單月進出口 4.99 萬億元（同比 +27.8%，其中出口 2.89 萬億元、+23.4%），高技術製造業與 AI 產業需求支撐出口韌性；人行於 12 月 11 日開展 2,560 億元隔夜逆回購（利率維持 1.25%，當日淨投放 115 億元），配合月初 8,000 億元 3 個月期買斷式逆回購呵護歲末流動性，USD/CNY 人行中間價全週由 6.7050 微調至 6.7088（+0.06%）。</li>
+      
+    </ul>
+  </div>
+  
+  <div class="macro-block">
+    <h3>美國經濟數據</h3>
+    <ul>
+      
+      <li>11 月 CPI 符合預期但核心黏性猶存（12 月 10 日發布）：整體 CPI 同比持平於 3.7%、環比受汽油與能源回落影響轉降 -0.1%（前值 +0.4%）；剔除食品與能源的核心 CPI 環比上漲 0.2%，同比由前值 2.6% 抬升至 2.9%，顯示服務與核心通膨仍具黏性。</li>
+      
+      <li>就業降溫訊號與低位失業金：市場持續消化前週（12 月 4 日）意外轉負的 11 月非農數據（-6,000 人、前兩月合計下修 7.8 萬人，失業率因勞動參與率收縮微降至 4.0%）；本週初領失業金人數維持於 19.3 萬人低檔，反映企業大規模裁員尚不明顯。</li>
+      
+      <li>美債殖利率回落但美股全面承壓：歷經週中 FOMC 會議震盪後，10 年期美債殖利率全週下行約 10 個基點收於 4.88%，2 年期收於 4.74%，30 年期收於 5.28%；然而鷹派利率路徑與 AI 基建融資疑慮拖累風險偏好，S&amp;P 500（-3.16%）、NASDAQ（-2.48%）、Dow Jones（-3.48%）與 Russell 2000（-4.57%）全數收黑。</li>
+      
+    </ul>
+  </div>
+  
+  <div class="macro-block">
+    <h3>全球央行動態</h3>
+    <ul>
+      
+      <li>聯準會（FOMC）12 月 8–9 日會議以 12–0 一致通過加息 25 個基點，將聯邦基金利率目標區間上調至 4.00%–4.25%（繼 9 月後年內二度加息）。最新經濟預測（SEP）將 2026 年實質 GDP 增速上修至 2.9%，並將 2027 年底利率中位數預估大幅上調至 4.625%（暗示 2027 年仍有約兩次加息空間）；主席 Kevin Warsh 記者會語氣相對平衡，強調在金融條件收緊下審慎推進政策正常化。</li>
+      
+      <li>下週迎來歐英日「超級央行週」（12 月 17–18 日）：市場共識預期歐洲央行（ECB，12 月 17 日）將加息 25 個基點至存款利率 2.75%，英國央行（BOE，12 月 17 日）亦料在分歧投票（市場估 6–3）下加息 25 個基點至 4.25%。</li>
+      
+      <li>日本央行（BOJ，12 月 18 日）緊縮預期升溫：受廣泛薪資談判進展及弱勢日圓（USD/JPY 本週收 161.56，+0.39%）持續推升進口物價影響，市場普遍預期 BOJ 將加息 25 個基點至 1.50%，創逾三十年新高並完成年內第三次升息。</li>
+      
+    </ul>
+  </div>
+  
+  <div class="macro-block">
+    <h3>地緣政治風險</h3>
+    <ul>
+      
+      <li>中東航道摩擦與對伊制裁升級：週初波斯灣與紅海仍發生油輪襲擊及無人機干擾事件，伊朗波斯灣海峽當局宣布自 2027 年 1 月 1 日起禁止曾停靠以色列港口的船隻通過荷姆茲海峽，美國能源部同步接洽商品交易商協助繞行瓶頸；美國財政部 OFAC 於 12 月 8 日擴大「Operation Economic Outcast」制裁網絡打擊伊朗影子船隊，FinCEN 亦提案切斷部分涉案區域金融機構之美元代理行通道。</li>
+      
+      <li>政治降溫觸發原油週五急挫：儘管週初供應風險居高不下，週五（12 月 11 日）隨以色列前參謀總長 Gadi Eisenkot 接任總理帶動政局轉向、美國眾議院通過限制對伊未授權軍事行動之戰爭權力決議，疊加 IEA 12 月報告預期 2027 年全球原油供應過剩且需求放緩，布蘭特原油（BZ=F）週五單日重挫 6.00%、全週跌 7.49% 收 $84.77/桶，WTI 原油（CL=F）全週跌 7.16% 收 $77.20/桶。</li>
+      
+    </ul>
+  </div>
+  
+  <div class="macro-block">
+    <h3>產業與科技亮點</h3>
+    <ul>
+      
+      <li>Broadcom（AVGO）財報救市難完全抵銷 AI 融資雜音：AVGO 財報公布季營收年增 97% 至 354.4 億美元，其中 AI 半導體營收暴增 245% 至 223 億美元，並上調 FY27 AI 營收指引至 1,250 億美元及宣布 200 億美元庫藏股，帶動週五股價大漲逾 8%；惟週中 Neocloud 業者 Nscale 暫停西維吉尼亞 8GW 數據中心建設以待融資、市場傳聞 NVDA 擬轉向直接租賃完整系統衝擊伺服器鏈，以及黃仁勳赴眾院情報委員會閉門聽證，令 NVDA 全週跌 8.13%、VRT 跌 10.05%、TSLA 跌 14.97%、SNDK 跌 16.46%，SOXX 週跌 2.80%。</li>
+      
+      <li>核能小堆與加密 ETF 走勢兩極：NuScale Power（SMR）遭羅馬尼亞國營核電公司 Nuclearelectrica 終止 462MW Doicești 項目合作夥伴資格，疊加證券集體訴訟領銜原告申請期限（2027/01/11）臨近，單週暴跌 23.03% 收 $2.74（BE -18.36%、USAR -15.05%、LEU -15.04% 同步承壓）；反觀美國現貨比特幣 ETF 單週錄得 5.709 億美元淨流入（Fidelity FBTC 淨流入 6.061 億美元），終結連 6 週失血，帶動 BTC 漲 3.47%（$46,930.45）、ETH 漲 2.57%（$1,448.63），惟現貨以太幣 ETF 仍連續第 11 週小幅淨流出 2,180 萬美元。</li>
+      
+    </ul>
+  </div>
+  
+  <div class="pagefoot"><span>Weekly Market Wrap | Steven學長</span><span>- 2 -</span><span>2026-12-13（腳本核驗版）</span></div>
+</div>
+
+<!-- ═══════════════ 第 3 頁 ═══════════════ -->
+<div class="page flow cal">
+  <h2 class="sec">三、市場資金流向</h2>
+
+  <h3 class="sub">美股板塊輪動信號</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>ETF</th><th>板塊</th><th>週漲跌幅</th><th>信號</th></tr>
+      
+      <tr>
+        <td class="c">XLC</td>
+        <td>通訊服務</td>
+        
+        <td class="up c">+2.73%</td>
+        
+        <td>防禦性輪動領漲（META +9.85%）</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLRE</td>
+        <td>房地產</td>
+        
+        <td class="dn c">-1.78%</td>
+        
+        <td>相對抗跌、溫和回吐</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLK</td>
+        <td>科技</td>
+        
+        <td class="dn c">-2.95%</td>
+        
+        <td>AI融資雜音壓抑、AVGO財報尾盤緩衝</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLV</td>
+        <td>醫療保健</td>
+        
+        <td class="dn c">-3.19%</td>
+        
+        <td>隨大盤普遍回調</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLP</td>
+        <td>必需消費</td>
+        
+        <td class="dn c">-3.61%</td>
+        
+        <td>高息環境壓抑防禦消費</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLF</td>
+        <td>金融</td>
+        
+        <td class="dn c">-3.79%</td>
+        
+        <td>加息路徑上修與長債殖利率波動</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLY</td>
+        <td>非必需消費</td>
+        
+        <td class="dn c">-3.90%</td>
+        
+        <td>TSLA（-14.97%）重挫拖累</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLI</td>
+        <td>工業</td>
+        
+        <td class="dn c">-4.17%</td>
+        
+        <td>AI基建與機械（CAT -9.62%）回吐</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLB</td>
+        <td>原材料</td>
+        
+        <td class="dn c">-5.19%</td>
+        
+        <td>工業金屬與稀土承壓（銅 -3.39%）</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLU</td>
+        <td>公用事業</td>
+        
+        <td class="dn c">-5.85%</td>
+        
+        <td>核電/電力估值重挫（CEG -8.92%、SMR -23.03%）</td>
+      </tr>
+      
+      <tr>
+        <td class="c">XLE</td>
+        <td>能源</td>
+        
+        <td class="dn c">-6.50%</td>
+        
+        <td>原油急挫逾 7% 領跌</td>
+      </tr>
+      
+      <tr>
+        <td class="c">SOXX</td>
+        <td>半導體</td>
+        
+        <td class="dn c">-2.80%</td>
+        
+        <td>內部劇烈分化（MU +4.08% vs NVDA -8.13%）</td>
+      </tr>
+      
+    </table>
+  </div>
+  <div class="summary"><b>輪動信號：</b>本週美股呈現「全面風險收縮、僅通訊服務逆勢收紅」格局：聯準會鷹派加息與 2027 年點陣圖上修壓抑風險資產，疊加 AI 數據中心融資疑慮重創公用事業（XLU -5.85%）及基建工業（XLI -4.17%），原油週五急跌 6% 亦令能源（XLE -6.50%）墊底；僅通訊服務（XLC +2.73%）在 META（+9.85%）強彈帶動下逆勢收漲。</div>
+
+  <h3 class="sub">A股行業資金流向（申萬一級行業週度主力資金淨流入，Wind/證券時報核驗）</h3>
+  <div class="table-wrap">
+    
+    <table>
+      <tr><th>▲ 資金流入行業</th><th>淨流入規模</th><th>▼ 資金流出行業</th><th>淨流出(億)</th></tr>
+      
+      <tr>
+        <td>機械設備</td>
+        <td class="up c">&gt; +100 億</td>
+        <td>銀行</td>
+        <td class="dn c">-37.00</td>
+      </tr>
+      
+      <tr>
+        <td>電子</td>
+        <td class="up c">&gt; +100 億</td>
+        <td>通信</td>
+        <td class="dn c">-32.00</td>
+      </tr>
+      
+      <tr>
+        <td>電力設備</td>
+        <td class="up c">&gt; +100 億</td>
+        <td>國防軍工</td>
+        <td class="dn c">-12.00</td>
+      </tr>
+      
+      <tr>
+        <td>醫藥生物</td>
+        <td class="up c">&gt; +100 億</td>
+        <td>—</td>
+        <td class="dn c">—</td>
+      </tr>
+      
+    </table>
+    
+  </div>
+  <div class="summary"><b>A股輪動：</b>受年末效應影響本週交投先縮後穩（週一滬深成交約 1.58 萬億元、週五滬深北三市回升至 1.72 萬億元），上證指數微漲 0.29%、創業板指回落 1.58%。受中央經濟工作會議擴內需定調提振，A股日常消費（+4.61%）與房地產（+3.18%）領漲；主力資金集中加碼機械設備、電子、電力設備與醫藥生物（單週均逾百億元淨流入，有色/計算機/化工/汽車亦逾 70 億），僅銀行（-37 億）、通信（-32 億）與國防軍工（-12 億）淨流出，AI 算力與光通信概念分化回調（新易盛 -8.4%、中際旭創 -5.3%）。兩融槓桿延續回補，截至 12 月 10 日滬深北兩融餘額達 22,361.80 億元（連增 3 個交易日）。</div>
+
+  <h3 class="sub">港股資金流向（akshare 核驗，億元（人民幣））</h3>
+  <div class="table-wrap">
+    
+    <table>
+      <tr><th>日期</th><th>南向淨流入(億元)</th><th>港股通(滬)</th><th>港股通(深)</th></tr>
+      
+      <tr>
+        <td class="c">12/07</td>
+        <td class="dn r">-96.34</td>
+        <td class="dn r">-47.55</td>
+        <td class="dn r">-48.79</td>
+      </tr>
+      
+      <tr>
+        <td class="c">12/08</td>
+        <td class="up r">+98.31</td>
+        <td class="up r">+71.63</td>
+        <td class="up r">+26.69</td>
+      </tr>
+      
+      <tr>
+        <td class="c">12/09</td>
+        <td class="up r">+36.91</td>
+        <td class="up r">+30.57</td>
+        <td class="up r">+6.34</td>
+      </tr>
+      
+      <tr>
+        <td class="c">12/10</td>
+        <td class="dn r">-76.36</td>
+        <td class="dn r">-23.31</td>
+        <td class="dn r">-53.05</td>
+      </tr>
+      
+      <tr>
+        <td class="c">12/11</td>
+        <td class="up r">+88.19</td>
+        <td class="up r">+64.98</td>
+        <td class="up r">+23.20</td>
+      </tr>
+      
+      <tr class="total">
+        <td class="c">合計</td>
+        <td class="up r">+50.71</td>
+        <td class="up r">+96.32</td>
+        <td class="dn r">-45.61</td>
+      </tr>
+    </table>
+    
+  </div>
+  <div class="summary"><b>港股資金：</b>本週南向資金呈雙向高波動博弈，全週合計淨流入 50.71 億元人民幣：週一（-96.34 億）與週四（-76.36 億）逢高獲利了結，但週二（+98.31 億）與週五（+88.19 億）快速回補；通道結構呈現明顯「滬強深弱」，港股通(滬) 累計淨流入 96.32 億元，港股通(深) 則淨流出 45.61 億元。在政策托底與互聯網權重回穩帶動下，恒生科技本週逆勢上漲 2.63%（京東 +7.5%、騰訊 +3.8%），表現顯著優於恒生指數（-0.20%）與美股科技板塊。</div>
+
+  <h2 class="sec">四、本週重要事項與經濟事件關注焦點</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th style="width:10%">日期</th><th style="width:32%">宏觀數據</th><th style="width:15%">央行</th><th style="width:25%">財報</th><th style="width:18%">企業/其他</th></tr>
+      
+      <tr>
+        <td class="day">週一 12/14</td>
+        <td>—</td>
+        <td>—</td>
+        <td>Oracle (ORCL) 盤後、Dave &amp; Buster&#39;s (PLAY) 盤後</td>
+        <td>市場消化 FOMC 鷹派指引與週五原油急挫後之再定價</td>
+      </tr>
+      
+      <tr>
+        <td class="day">週二 12/15</td>
+        <td>中國 11 月工業增加值、社會消費品零售總額、固定資產投資（10:00）；美國 11 月 PPI、紐約聯儲製造業指數、Net TIC 資金流</td>
+        <td>—</td>
+        <td>HEICO (HEI) 盤後</td>
+        <td>檢驗中國年末內需修復力度與美國上游通膨壓力</td>
+      </tr>
+      
+      <tr>
+        <td class="day">週三 12/16</td>
+        <td>美國 11 月零售銷售、工業產出與產能利用率、商業庫存、12 月 S&amp;P Global 製造業/服務業 PMI 初值</td>
+        <td>歐洲央行 (ECB) 貨幣政策會議首日</td>
+        <td>—</td>
+        <td>觀察美國年末消費動能與製造業景氣</td>
+      </tr>
+      
+      <tr>
+        <td class="day">週四 12/17</td>
+        <td>美國當週初領失業金人數、11 月新屋開工與營建許可、費城聯儲製造業指數</td>
+        <td>歐洲央行 (ECB) 利率決議（市場預期 +25bp 至 2.75%）與拉加德記者會；英國央行 (BOE) 利率決議（預期 +25bp 至 4.25%）</td>
+        <td>Micron (MU) 盤後、Nike (NKE) 盤後、Accenture (ACN) 盤前、Cintas (CTAS)、Lennar (LEN)</td>
+        <td>歐英超級央行日與存儲/消費巨頭財報共振</td>
+      </tr>
+      
+      <tr>
+        <td class="day">週五 12/18</td>
+        <td>美國 12 月密歇根大學消費者信心指數終值、Q3 經常帳餘額</td>
+        <td>日本央行 (BOJ) 利率決議（市場預期 +25bp 至 1.50%）與植田和男記者會</td>
+        <td>Carnival (CCL) 盤前、Darden Restaurants (DRI) 盤前</td>
+        <td>美股「四巫日」季月期權期貨結算，留意尾盤放量波動</td>
+      </tr>
+      
+    </table>
+  </div>
+
+  <h3 class="sub">關鍵風險提示</h3>
+  <ul class="risks">
+    
+    <li><b>①</b> 超級央行週與日圓套息波動風險：12/17–18 歐、英、日央行接力議息，若 BOJ 如預期升息至 1.50% 且釋放鷹派信號，在 USD/JPY 處於 161.56 高位下，需防範套息交易平倉引發跨資產流動性收縮。</li>
+    
+    <li><b>②</b> 美國通膨與零售數據再定價風險：週二 11 月 PPI 與週三零售銷售若雙雙強於預期，將強化聯準會 2027 年 4.625% 利率路徑定價，推升 10 年期美債殖利率再測 5% 關口並壓抑高估值成長股。</li>
+    
+    <li><b>③</b> AI 算力融資與存儲週期驗證：週一 ORCL 與週四 MU 財報將直接檢驗雲端 AI 資本開支回報與 HBM 供需緊張度，在 Nscale 融資暫緩及供應鏈變動傳聞下，指引保守恐放大半導體板塊震盪。</li>
+    
+    <li><b>④</b> 四巫日結算與能源地緣博弈：週五美股四巫日季月結算疊加荷姆茲海峽 1 月禁令前夕的供應摩擦與 IEA 過剩預期拉鋸，短線跨資產波動率料維持高檔。</li>
+    
+  </ul>
+
+  <div class="src">
+    數據來源與核驗說明：行情數據由 fetch_weekly_data.py 自動採集核驗（區間 2026-12-04 至 2026-12-11，美股/港股/商品/外匯/加密取自 Yahoo Finance 日線，A股指數/中證一級行業與恒生科技取自騰訊行情，A股行業資金與港股南向取自東方財富 akshare API）；宏觀、政策與財報日曆來源：中國人民銀行、中國國家統計局、海關總署、新華社、證券時報、Wind、Federal Reserve、BLS、Investing.com、The Block、Schwab、FXStreet、Opening Bell Daily。<br>
+    免責聲明：本報告由 AI 自動生成，僅供信息參考，不構成投資建議。市場有風險，投資需謹慎，請獨立判斷。
+  </div>
+
+  <div class="pagefoot"><span>Weekly Market Wrap | Steven學長</span><span>- 3 -</span><span>2026-12-13（腳本核驗版）</span></div>
+</div>
+
+<script>
+// 熱力圖着色：依漲跌幅大小決定顏色深淺（±8% 飽和，>= ±15% 標記深色邊框）
+document.querySelectorAll('[data-pct]').forEach(el => {
+  const p = parseFloat(el.dataset.pct);
+  if (isNaN(p)) return;
+  const a = Math.min(Math.abs(p) / 8, 1);
+  let bg, fg;
+  if (p >= 0) {
+    bg = 'hsl(146, 52%, ' + (90 - a * 56) + '%)';
+  } else {
+    bg = 'hsl(8, 60%, ' + (92 - a * 50) + '%)';
+  }
+  fg = Math.abs(p) > 2.2 ? '#ffffff' : '#222222';
+  el.style.background = bg;
+  el.style.color = fg;
+  if (p >= 15) el.classList.add('extreme-up');
+  if (p <= -15) el.classList.add('extreme-dn');
+});
+</script>
+</body>
+</html>
